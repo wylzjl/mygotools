@@ -1,0 +1,28 @@
+// Package mygotools provides utility functions for working with data files.
+package mygotools
+
+import (
+	"bufio"
+	"os"
+	"strconv"
+)
+
+// GetFloats reads a file containing float numbers (one per line) and returns a slice of float64 values.
+func GetFloats(filename string) ([]float64, error) {
+	var numbers []float64
+	file, err := os.Open(filename)
+	if err != nil {
+		return numbers, err
+	}
+
+	var floats []float64
+	scanner := bufio.NewScanner(file)
+	for scanner.Scan() {
+		f, err := strconv.ParseFloat(scanner.Text(), 64)
+		if err != nil {
+			return numbers, err
+		}
+		floats = append(floats, f)
+	}
+	return floats, err
+}
