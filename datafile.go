@@ -26,3 +26,22 @@ func GetFloats(filename string) ([]float64, error) {
 	}
 	return floats, err
 }
+
+// GetStrings reads a file containing strings (one per line) and returns a slice of strings values.
+func GetStrings(filename string) ([]string, error) {
+	var strs []string
+	file, err := os.Open(filename)
+	if err != nil {
+		return strs, err
+	}
+
+	scanner := bufio.NewScanner(file)
+	for scanner.Scan() {
+		f := scanner.Text()
+		if err != nil {
+			return strs, err
+		}
+		strs = append(strs, f)
+	}
+	return strs, err
+}
