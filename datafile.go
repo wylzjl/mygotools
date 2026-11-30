@@ -24,6 +24,13 @@ func GetFloats(filename string) ([]float64, error) {
 		}
 		floats = append(floats, f)
 	}
+	err = file.Close()
+	if err != nil {
+		return floats, err
+	}
+	if scanner.Err() != nil {
+		return floats, err
+	}
 	return floats, err
 }
 
@@ -43,5 +50,14 @@ func GetStrings(filename string) ([]string, error) {
 		}
 		strs = append(strs, f)
 	}
+
+	err = file.Close()
+	if err != nil {
+		return strs, err
+	}
+	if scanner.Err() != nil {
+		return strs, err
+	}
+
 	return strs, err
 }
