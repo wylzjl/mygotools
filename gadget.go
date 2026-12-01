@@ -14,7 +14,7 @@ func (t TapeRecorder) Play(r string) {
 	fmt.Println(t.name, "play ", r)
 }
 
-func (t TapeRecorder) Stop(r string) {
+func (t TapeRecorder) Stop() {
 	fmt.Println(t.name, "stoped! ")
 }
 
@@ -26,6 +26,6 @@ func (t TapePlayer) Play(r string) {
 	fmt.Println(t.name, "play ", r)
 }
 
-func (t TapePlayer) Stop(r string) {
+func (t TapePlayer) Stop() {
 	fmt.Println(t.name, "stoped! ")
 }
