@@ -3,6 +3,7 @@ package mygotools
 
 import (
 	"bufio"
+	"fmt"
 	"os"
 	"strconv"
 )
@@ -34,10 +35,21 @@ func GetFloats(filename string) ([]float64, error) {
 	return floats, err
 }
 
+func OpenFile(filename string) (*os.File, error) {
+	fmt.Println("Opening", filename)
+	return os.Open(filename)
+}
+
+func CloseFile(file *os.File) {
+	fmt.Println("Closing file")
+	file.Close()
+}
+
 // GetStrings reads a file containing strings (one per line) and returns a slice of strings values.
 func GetStrings(filename string) ([]string, error) {
 	var strs []string
-	file, err := os.Open(filename)
+	// file, err := os.Open(filename)
+	file, err := OpenFile(filename)
 	if err != nil {
 		return strs, err
 	}
@@ -51,7 +63,8 @@ func GetStrings(filename string) ([]string, error) {
 		strs = append(strs, f)
 	}
 
-	err = file.Close()
+	// err = file.Close()
+	CloseFile(file)
 	if err != nil {
 		return strs, err
 	}
