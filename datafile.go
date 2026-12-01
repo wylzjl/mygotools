@@ -26,7 +26,7 @@ func GetFloats(filename string) ([]float64, error) {
 	if err != nil {
 		return numbers, err
 	}
-
+	defer CloseFile(file)
 	var floats []float64
 	scanner := bufio.NewScanner(file)
 	for scanner.Scan() {
@@ -37,7 +37,7 @@ func GetFloats(filename string) ([]float64, error) {
 		floats = append(floats, f)
 	}
 	// err = file.Close()
-	CloseFile(file)
+	// CloseFile(file)
 	if err != nil {
 		return floats, err
 	}
