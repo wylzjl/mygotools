@@ -8,10 +8,21 @@ import (
 	"strconv"
 )
 
+func OpenFile(filename string) (*os.File, error) {
+	fmt.Println("Opening", filename)
+	return os.Open(filename)
+}
+
+func CloseFile(file *os.File) {
+	fmt.Println("Closing file")
+	file.Close()
+}
+
 // GetFloats reads a file containing float numbers (one per line) and returns a slice of float64 values.
 func GetFloats(filename string) ([]float64, error) {
 	var numbers []float64
-	file, err := os.Open(filename)
+	// file, err := os.Open(filename)
+	file, err := OpenFile(filename)
 	if err != nil {
 		return numbers, err
 	}
@@ -25,7 +36,8 @@ func GetFloats(filename string) ([]float64, error) {
 		}
 		floats = append(floats, f)
 	}
-	err = file.Close()
+	// err = file.Close()
+	CloseFile(file)
 	if err != nil {
 		return floats, err
 	}
@@ -33,16 +45,6 @@ func GetFloats(filename string) ([]float64, error) {
 		return floats, err
 	}
 	return floats, err
-}
-
-func OpenFile(filename string) (*os.File, error) {
-	fmt.Println("Opening", filename)
-	return os.Open(filename)
-}
-
-func CloseFile(file *os.File) {
-	fmt.Println("Closing file")
-	file.Close()
 }
 
 // GetStrings reads a file containing strings (one per line) and returns a slice of strings values.
