@@ -11,21 +11,21 @@ type TapePlayer struct {
 }
 
 func (t TapeRecorder) Play(r string) {
-	fmt.Println(t.name, "play ", r)
+	fmt.Println(t.Name, "play ", r)
 }
 
 func (t TapeRecorder) Stop() {
-	fmt.Println(t.name, "stoped! ")
+	fmt.Println(t.Name, "stoped! ")
 }
 
 func (t TapeRecorder) Record(r string) {
-	fmt.Println(t.name, "recording! ")
+	fmt.Println(t.Name, "recording! ")
 }
 
 func (t TapePlayer) Play(r string) {
-	fmt.Println(t.name, "play ", r)
+	fmt.Println(t.Name, "play ", r)
 }
 
 func (t TapePlayer) Stop() {
-	fmt.Println(t.name, "stoped! ")
+	fmt.Println(t.Name, "stoped! ")
 }
