@@ -3,11 +3,11 @@ package mygotools
 import "fmt"
 
 type TapeRecorder struct {
-	name string
+	Name string
 }
 
 type TapePlayer struct {
-	name string
+	Name string
 }
 
 func (t TapeRecorder) Play(r string) {
@@ -19,7 +19,7 @@ func (t TapeRecorder) Stop() {
 }
 
 func (t TapeRecorder) Record(r string) {
-	fmt.Println(t.name, "stoped! ")
+	fmt.Println(t.name, "recording! ")
 }
 
 func (t TapePlayer) Play(r string) {
